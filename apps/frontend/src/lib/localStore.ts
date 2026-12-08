@@ -24,6 +24,8 @@ export const STORAGE_KEYS = {
   adhkarRemindersFired: 'quran_adhkar_reminders_fired',
   /** Last listening position (what, which reciter, where, playing or paused). Metadata only. */
   audioSession: 'quran_audio_session',
+  /** Topics: ids of the last opened topic pages (most recent first, max 5). Not part of spec §3. */
+  recentTopics: 'quran_recent_topics',
 } as const;
 
 export function getItem<T>(key: string, fallback: T): T {

@@ -189,7 +189,7 @@ export function MobileMenu() {
             className="pointer-events-none absolute -bottom-3 left-1/2 w-56 max-w-none -translate-x-1/2 select-none"
           />
           <div className="relative flex flex-col items-center text-center">
-            <span className="text-xl font-bold">القرآن الكريم</span>
+            <span className="text-xl font-bold">مواضيع القرآن</span>
             <span className="mt-1 text-xs text-[var(--brand-gold)]">معا نحو اتقان القرآن الكريم</span>
           </div>
         </div>

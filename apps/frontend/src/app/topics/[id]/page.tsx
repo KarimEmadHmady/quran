@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AyahList } from '@/components/AyahList';
 import { Icon } from '@/components/Icon';
+import { RecordTopicVisit } from '@/components/RecordTopicVisit';
 import { relatedTopics, type RelatedReason } from '@/lib/relatedTopics';
 import type { TopicNode } from '@/lib/quran';
 import { parseIntParam, parsePageParam } from '@/lib/routeParams';
@@ -56,6 +57,7 @@ export default async function TopicPage({ params, searchParams }: Props) {
 
   return (
     <section className="space-y-4">
+      <RecordTopicVisit id={topic.id} />
       {/* Title row (design): back button, parent topic in gold, the title. */}
       <header className="flex items-center gap-3">
         <Link

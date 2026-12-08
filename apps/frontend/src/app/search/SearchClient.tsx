@@ -95,6 +95,8 @@ export function SearchClient() {
         </span>
       </PageHeader>
 
+      {/* Sticks right under the sticky TopBar while the results scroll. */}
+      <div className="sticky top-[var(--topbar-h)] z-20 bg-[var(--bg)] py-2">
       <div className="relative flex items-center gap-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-1.5 shadow-[0_2px_10px_rgb(0_0_0/0.04)] transition focus-within:border-[var(--accent)]">
         {/* RTL: first child = right side (mic), then the field, then clear + search on the left. */}
         <VoiceSearchButton onInterim={setInput} onResult={onVoice} />
@@ -118,7 +120,7 @@ export function SearchClient() {
           <Icon name="search" className="h-6 w-6" />
         </button>
       </div>
-      <div className="h-1" aria-hidden />
+      </div>
 
       {type === 'voice' && voice && voice.transcript === q && (
         <section className="ui-card p-4 text-sm">

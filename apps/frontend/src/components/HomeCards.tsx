@@ -120,15 +120,15 @@ export function HomeCards({ suras }: { suras: SuraInfo }) {
       <Link href="/khatma" className="ui-elevated block p-4 transition hover:-translate-y-0.5">
         <span className="flex items-center justify-between gap-3">
           <span className="min-w-0">
-            <span className="block text-sm text-[var(--gold)]">الورد اليومى </span>
+            <span className="block text-sm text-[var(--gold)] pb-2">الورد اليومى </span>
             <span className="font-bold">
               {!khatma
                 ? 'ابدأ خطة ختمة'
                 : isFinished(khatma)
                   ? 'ختمت القرآن ✓'
-                  : `${Math.round(kProgress * 1000) / 10}% · ${isTodayDone(khatma, localDate()) ? 'ورد النهارده خلص ✓' : 'اجعل للقرآن نصيبًا من يومك'}`}
+                  : `${Math.round(kProgress * 1000) / 10}% · ${isTodayDone(khatma, localDate()) ? 'أُنجز وِرد اليوم ✓' : 'اجعل للقرآن نصيبًا من يومك'}`}
             </span>
-          </span>
+          </span>00
           <Icon name="chevron" className="h-5 w-5 shrink-0 text-[var(--muted)]" />
         </span>
         {khatma && (

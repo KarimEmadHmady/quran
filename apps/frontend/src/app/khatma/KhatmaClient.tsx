@@ -93,9 +93,9 @@ export function KhatmaClient({ suras }: { suras: SuraInfo[] }) {
       </header>
 
       {shouldRemind(khatma, now) && (
-        <p role="status" className="rounded-2xl bg-[var(--tile-sand)] p-4 text-sm text-[var(--gold)]">
-          لسه ما خلصتش ورد النهارده — فاضل {remainingToday} آية.
-        </p>
+      <p role="status" className="rounded-2xl bg-[var(--tile-sand)] p-4 text-sm text-[var(--gold)]">
+        لم تُتمّ وِرد اليوم بعد — تبقّى لك {remainingToday} آية.
+      </p>
       )}
 
       {isFinished(khatma) ? (
@@ -119,7 +119,7 @@ export function KhatmaClient({ suras }: { suras: SuraInfo[] }) {
             <div className="flex items-center justify-between gap-2">
               <h2 className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs">
                 <Icon name="book" className="h-3.5 w-3.5" />
-                ورد النهارده
+                وِرد اليوم
               </h2>
               <span className="text-xs text-[var(--hero-muted)]">الهدف: {khatma.dailyTargetAyahs} آية</span>
             </div>
@@ -138,7 +138,9 @@ export function KhatmaClient({ suras }: { suras: SuraInfo[] }) {
               </p>
             )}
             <div className="space-y-1 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm">
-              <p data-testid="today-status">{done ? '✓ خلصت ورد النهارده' : `فاضل ${remainingToday} آية لهدف النهارده`}</p>
+              <p data-testid="today-status">
+                {done ? '✓ أتممت وِرد اليوم' : `تبقّى ${remainingToday} آية لإتمام وِرد اليوم`}
+              </p>
               <p className="text-white/70">
                 {delta === 0 ? 'ماشي في الميعاد بالظبط.' : delta > 0 ? `متقدم ${delta} آية عن الخطة.` : `متأخر ${-delta} آية عن الخطة.`}
               </p>

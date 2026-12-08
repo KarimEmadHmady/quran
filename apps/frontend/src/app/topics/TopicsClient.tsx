@@ -1,9 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import type { TopicNode } from '@/lib/quran';
+import { readRecentTopics } from '@/lib/recentTopics';
+
+const findTopic = (nodes: TopicNode[], id: number): TopicNode | null => {
+  for (const n of nodes) {
+    if (n.id === id) return n;
+    const hit = findTopic(n.children ?? [], id);
+    if (hit) return hit;
+  }
+  return null;
+};
 
 /**
  * Loose Arabic matching for the topic filter: case-insensitive, diacritics / tatweel ignored,
@@ -86,7 +96,7 @@ function TopicCard({ t, index, expanded }: { t: TopicNode; index: number; expand
             )}
           </button>
           {isOpen && (
-            <ul id={panelId} className="flex flex-wrap gap-2 px-4 pb-4">
+            <ul id={panelId} className="flex flex-wrap gap-2 px-4 pb-4 pt-4">
               {kids.map((c) => (
                 <li key={c.id}>
                   <Link href={`/topics/${c.id}`} className="ui-chip">
@@ -111,11 +121,19 @@ export function TopicsClient({ tree }: { tree: TopicNode[] }) {
   const [category, setCategory] = useState<number | null>(null);
   const inputId = useId();
   const q = fold(query);
-  // Chips: «الكل» + every top-level topic that groups sub-topics.
-  const categories = useMemo(() => tree.filter((t) => (t.children?.length ?? 0) > 0), [tree]);
+  // Recently viewed topic ids (localStorage), read after mount so the server HTML matches.
+  const [recentIds, setRecentIds] = useState<number[]>([]);
+  useEffect(() => setRecentIds(readRecentTopics()), []);
+  // Chips: «الكل» + the last viewed topics, newest first. Ids no longer in the public tree
+  // (deleted or banned) are skipped.
+  const categories = useMemo(
+    () => recentIds.map((id) => findTopic(tree, id)).filter((t): t is TopicNode => t !== null),
+    [tree, recentIds],
+  );
   const total = useMemo(() => countNodes(tree), [tree]);
   const shown = useMemo(() => {
-    const base = category === null ? tree : tree.filter((t) => t.id === category);
+    const picked = category === null ? null : findTopic(tree, category);
+    const base = picked ? [picked] : tree;
     return q ? filterTree(base, q) : base;
   }, [tree, q, category]);
 
@@ -136,7 +154,9 @@ export function TopicsClient({ tree }: { tree: TopicNode[] }) {
 
   return (
     <>
-      <div className="ui-elevated relative mb-4 rounded-2xl">
+      {/* Sticks right under the sticky TopBar while the list scrolls. */}
+      <div className="sticky top-[var(--topbar-h)] z-20 -mt-2 mb-2 bg-[var(--bg)] pb-2 pt-2">
+      <div className="ui-elevated relative rounded-2xl">
         <label htmlFor={inputId} className="sr-only">
           ابحث في المواضيع
         </label>
@@ -162,11 +182,22 @@ export function TopicsClient({ tree }: { tree: TopicNode[] }) {
           </button>
         )}
       </div>
+      </div>
 
       {categories.length > 0 && (
-        <div role="radiogroup" aria-label="الأقسام" className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
-          {chip(null, 'الكل')}
-          {categories.map((c) => chip(c.id, c.title))}
+        <div className="mb-4">
+          <p id={`${inputId}-recent`} className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)]">
+            <Icon name="bookmark" className="h-3.5 w-3.5" />
+            شوهدت مؤخراً
+          </p>
+          <div
+            role="radiogroup"
+            aria-labelledby={`${inputId}-recent`}
+            className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]"
+          >
+            {chip(null, 'الكل')}
+            {categories.map((c) => chip(c.id, c.title))}
+          </div>
         </div>
       )}
 

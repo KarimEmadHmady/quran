@@ -16,7 +16,7 @@ import './globals.css';
 const cairo = Cairo({ subsets: ['arabic', 'latin'], display: 'swap', variable: '--font-cairo' });
 
 export const metadata: Metadata = {
-  title: { default: 'القرآن الكريم', template: '%s · القرآن الكريم' },
+  title: { default: 'مواضيع القرآن', template: '%s · مواضيع القرآن' },
   description: 'قراءة القرآن الكريم والبحث فيه بالكتابة والصوت',
 };
 

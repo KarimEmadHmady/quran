@@ -923,6 +923,7 @@ quran_app/
 | `quran_cart_no_tafsir` | `useCartStore`: الآيات اللي المستخدم اختار لها «بدون تفسير» صراحةً (برّا `quran_cart` عشان شكله يفضل زي الـ spec) |
 | `quran_audio` / `quran_audio_session` | `useAudioStore` (11.18، 11.19): التفضيلات، وآخر مكان استماع (metadata بس) عشان الاستكمال |
 | `quran_adhkar_favorites` / `_recent` / `_progress` / `_reminders` / `_reminders_fired` | `useAdhkarStore` و`AdhkarReminderScheduler` (11.20) |
+| `quran_recent_topics` | `lib/recentTopics.ts`: ids آخر 5 مواضيع اتفتحت (الأحدث الأول، من غير تكرار). بيتسجل من `RecordTopicVisit` في `/topics/[id]`، وبيظهر chips «شوهدت مؤخراً» في `/topics` |
 
 **المشاركة كصورة (spec 4.4):**
 - الكارت: عرض 1080px × `pixelRatio` 2 = **PNG بعرض 2160px**، و RTL، و Amiri Quran (بيستنى الخط يتحمّل).

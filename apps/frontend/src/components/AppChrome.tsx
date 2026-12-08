@@ -53,7 +53,7 @@ export function TopBar() {
             <img src="/logo-mark.png" alt="" aria-hidden width={40} height={40} className="h-full w-full object-contain" />
           </span>
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate text-lg font-bold">القرآن الكريم</span>
+            <span className="truncate text-lg font-bold">مواضيع القرآن</span>
             <span className="truncate text-[0.7rem] text-[var(--brand-gold)]">معا نحو اتقان القرآن الكريم</span>
           </span>
         </Link>

@@ -69,17 +69,20 @@ export function SuraListClient({ suras }: { suras: SuraInfo[] }) {
 
   return (
     <div className="space-y-5">
-      <label className="ui-elevated flex items-center gap-3 rounded-2xl px-4">
-        <Icon name="search" className="h-5 w-5 shrink-0 text-[var(--muted)]" />
-        <input
-          type="search"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          placeholder="ابحث باسم السورة أو رقمها…"
-          aria-label="تصفية السور"
-          className="min-w-0 flex-1 bg-transparent py-3.5 text-sm outline-none placeholder:text-[var(--muted)]"
-        />
-      </label>
+      {/* Sticks right under the sticky TopBar while the list scrolls. */}
+      <div className="sticky top-[var(--topbar-h)] z-20 -mt-2 bg-[var(--bg)] pb-2 pt-2">
+        <label className="ui-elevated flex items-center gap-3 rounded-2xl px-4">
+          <Icon name="search" className="h-5 w-5 shrink-0 text-[var(--muted)]" />
+          <input
+            type="search"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            placeholder="ابحث باسم السورة أو رقمها…"
+            aria-label="تصفية السور"
+            className="min-w-0 flex-1 bg-transparent py-3.5 text-sm outline-none placeholder:text-[var(--muted)]"
+          />
+        </label>
+      </div>
 
       <div className="relative overflow-hidden flex items-center justify-between gap-4 rounded-[1.25rem] bg-[var(--tile-gray)] px-5 py-5">
                               <img
